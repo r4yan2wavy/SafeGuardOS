@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Wallpaper, sound, brightness and accessibility
+Exec=/usr/bin/sg-settings
+TryExec=/usr/bin/sg-settings
+Icon=safeguard-settings
+Terminal=false
+Categories=Settings;
+StartupWMClass=safeguard-settings

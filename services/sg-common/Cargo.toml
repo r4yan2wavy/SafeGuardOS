@@ -1,0 +1,16 @@
+[package]
+name = "sg-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared protocol, hostname normalisation and network state for SafeguardOS"
+
+[dependencies]
+idna = "1"
+libc.workspace = true
+psl = "2"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+url = "2"

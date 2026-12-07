@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 180" width="840" height="180" role="img" aria-label="SafeguardOS">
+  <defs>
+    <linearGradient id="sgReverseShield" x1="34" y1="24" x2="162" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(16 12) scale(0.3)">
+    <path d="M256 32 432 96v152c0 112-73 201-176 246C153 449 80 360 80 248V96L256 32Z" fill="url(#sgReverseShield)"/>
+    <path d="m170 260 62 65 110-122" fill="none" stroke="#061426" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="206" y="116" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="82" font-weight="750" letter-spacing="-3">
+    <tspan fill="#FFFFFF">Safeguard</tspan><tspan fill="#93C5FD">OS</tspan>
+  </text>
+  <text x="208" y="146" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="16" letter-spacing="2.2" fill="#93C5FD">A SAFER PLACE TO EXPLORE</text>
+</svg>

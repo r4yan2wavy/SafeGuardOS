@@ -1,0 +1,14 @@
+{
+  "name": "safeguard-browser",
+  "productName": "Safeguard Browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The managed browser for SafeguardOS. Every destination is approved by a parent.",
+  "main": "release/main.cjs",
+  "scripts": {
+    "build": "node ../../tools/build-electron-app.mjs",
+    "dev": "vite",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-keyboard-shortcuts" version="1.0">
+  <property name="commands" type="empty">
+    <property name="custom" type="empty">
+      <property name="&lt;Primary&gt;&lt;Alt&gt;t" type="string" value=""/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Return" type="string" value=""/>
+      <property name="&lt;Super&gt;r" type="string" value=""/>
+      <property name="&lt;Alt&gt;F2" type="string" value=""/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Delete" type="string" value=""/>
+    </property>
+  </property>
+</channel>

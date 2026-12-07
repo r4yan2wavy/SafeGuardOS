@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="SafeguardOS dark wallpaper">
+  <defs>
+    <linearGradient id="sgDarkBg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#061426"/>
+      <stop offset="0.55" stop-color="#0A1F38"/>
+      <stop offset="1" stop-color="#102C4D"/>
+    </linearGradient>
+    <radialGradient id="sgDarkGlowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#2563EB" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sgDarkGlowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="sgDarkGrid" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M120 0H0v120" fill="none" stroke="#8FBDFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="sgDarkShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFDBFE"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sgDarkBg)"/>
+  <rect width="1920" height="1080" fill="url(#sgDarkGrid)"/>
+  <circle cx="1490" cy="230" r="620" fill="url(#sgDarkGlowA)"/>
+  <circle cx="310" cy="990" r="560" fill="url(#sgDarkGlowB)"/>
+  <g fill="none" stroke="#93C5FD" stroke-opacity="0.11">
+    <circle cx="1510" cy="570" r="290" stroke-width="1.2"/>
+    <circle cx="1510" cy="570" r="410" stroke-width="1.1"/>
+    <circle cx="1510" cy="570" r="540" stroke-width="1"/>
+  </g>
+  <g opacity="0.075">
+    <g transform="translate(1320 232) scale(1.05)">
+      <path d="M256 32 432 96v152c0 112-73 201-176 246C153 449 80 360 80 248V96L256 32Z" fill="url(#sgDarkShield)"/>
+    </g>
+  </g>
+  <path d="M0 862c260-58 470-24 720-12s470-66 730-18 340 8 470-6" fill="none" stroke="#93C5FD" stroke-opacity="0.09" stroke-width="2"/>
+  <path d="M0 888c300-48 520 2 780-8s500-40 760-10 260 10 380 2" fill="none" stroke="#3B82F6" stroke-opacity="0.08" stroke-width="1.4"/>
+</svg>

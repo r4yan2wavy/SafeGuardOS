@@ -1,0 +1,180 @@
+#!/bin/sh
+# live-build chroot hook: final ownership, groups and service enablement.
+# Runs as root inside the image chroot. Do not start services here.
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+
+echo "[safeguard] configuring groups and first-boot account"
+for group in safeguard-admin safeguard-child safeguard-setup safeguard-broker; do
+  getent group "$group" >/dev/null 2>&1 || groupadd --system "$group"
+done
+
+# The broker unit runs as this unprivileged service account. The sysusers.d
+# fragment is the long-term source of truth, but the chroot has no boot-time
+# sysusers pass, so create it now; broker startup must not depend on a later
+# systemd-sysusers run.
+if ! getent passwd safeguard-broker >/dev/null 2>&1; then
+  useradd --system --no-create-home --home-dir /nonexistent \
+    --shell /usr/sbin/nologin --gid safeguard-broker safeguard-broker
+fi
+
+# The live-config username is safeguard-setup and its default groups come from
+# the kernel command line (never includes sudo). Create the account here so
+# autologin and peer-credential checks have a stable target; live-config may
+# adjust the home directory on first boot.
+if ! getent passwd safeguard-setup >/dev/null 2>&1; then
+  # The group already exists; use it as the primary group instead of asking
+  # useradd to create a duplicate same-name group.
+  useradd --create-home --shell /bin/bash --gid safeguard-setup \
+    --groups audio,video,netdev safeguard-setup
+  # A locked password can make PAM reject LightDM autologin. Use a random,
+  # unrecorded password instead: the account is only reachable by autologin and
+  # is explicitly not in sudo or safeguard-admin.
+  _SETUP_PASSWORD="$(head -c 32 /dev/urandom | base64 | tr -d '\n')"
+  printf 'safeguard-setup:%s\n' "$_SETUP_PASSWORD" | chpasswd
+  unset _SETUP_PASSWORD
+fi
+# The setup account must never have administrative rights. Remove both groups
+# and verify BOTH: sudoers grants %safeguard-admin, not only %sudo.
+for group in sudo safeguard-admin; do
+  deluser safeguard-setup "$group" >/dev/null 2>&1 || true
+done
+BAD_GROUPS=""
+for group in sudo safeguard-admin; do
+  if id -nG safeguard-setup | tr ' ' '\n' | grep -qx "$group"; then
+    BAD_GROUPS="$BAD_GROUPS $group"
+  fi
+done
+if [ -n "$BAD_GROUPS" ]; then
+  echo "[safeguard] FATAL: safeguard-setup is in admin group(s):$BAD_GROUPS" >&2
+  exit 1
+fi
+
+echo "[safeguard] securing runtime directories"
+install -d -m 0700 -o root -g root /var/lib/safeguard
+install -d -m 0755 -o root -g root /run/safeguard
+install -d -m 0755 -o root -g root /etc/safeguard
+if [ -f /etc/safeguard/child-users ]; then
+  chown root:root /etc/safeguard/child-users
+  chmod 0644 /etc/safeguard/child-users
+else
+  install -m 0644 /dev/null /etc/safeguard/child-users
+fi
+
+echo "[safeguard] locking down the Electron runtime"
+if [ -d /opt/safeguard/electron ]; then
+  chown -R root:root /opt/safeguard/electron /opt/safeguard/apps
+  chmod -R a+rX /opt/safeguard/electron /opt/safeguard/apps
+  if [ -f /opt/safeguard/electron/chrome-sandbox ]; then
+    chown root:root /opt/safeguard/electron/chrome-sandbox
+    chmod 4755 /opt/safeguard/electron/chrome-sandbox
+  else
+    echo "[safeguard] WARNING: Electron chrome-sandbox is missing; browser sandbox may fail closed" >&2
+  fi
+fi
+chmod 0755 /usr/bin/sg-browser /usr/bin/sg-parent /usr/bin/sg-launcher \
+  /usr/bin/sg-settings /usr/bin/sg-setup /usr/bin/safeguard-session \
+  /usr/bin/safeguard-setup-session 2>/dev/null || true
+
+echo "[safeguard] enabling units"
+for unit in safeguard-policyd.service safeguard-broker.service safeguard-net.service safeguard-recovery-mode.service safeguard-selftest.service; do
+  if [ ! -f "/etc/systemd/system/$unit" ]; then
+    echo "[safeguard] FATAL: required unit /etc/systemd/system/$unit is missing" >&2
+    exit 1
+  fi
+  systemctl enable "$unit" >/dev/null
+done
+systemctl set-default graphical.target >/dev/null 2>&1 || true
+
+# LightDM ownership lives in system/rootfs/etc/systemd/system/lightdm.service.d.
+# One authoritative drop-in requires policyd only; the PAM gate and broker own
+# child fail-closed behavior, so a broken firewall cannot lock the parent out of
+# the graphical repair path.
+install -d -m 0755 /etc/systemd/system/safeguard-broker.service.d
+cat > /etc/systemd/system/safeguard-broker.service.d/50-require-net.conf <<'EOF'
+[Unit]
+Requires=safeguard-net.service
+After=safeguard-net.service
+EOF
+chmod 0644 /etc/systemd/system/safeguard-broker.service.d/50-require-net.conf
+
+# policyd launches approved GUI applications. Some systemd service hardening is
+# inherited by those children and is incompatible with a browser/Electron
+# runtime: MemoryDenyWriteExecute blocks V8 JIT, RestrictNamespaces blocks the
+# Chromium sandbox, PrivateDevices hides /dev/dri and /dev/snd, and
+# NoNewPrivileges blocks the setuid sandbox helper. Keep the service's other
+# hardening, but allow its mediated children to behave like normal desktop
+# apps. The catalog it executes is root-owned and validated by policyd.
+install -d -m 0755 /etc/systemd/system/safeguard-policyd.service.d
+cat > /etc/systemd/system/safeguard-policyd.service.d/70-launch-compat.conf <<'EOF'
+[Service]
+NoNewPrivileges=no
+MemoryDenyWriteExecute=no
+RestrictNamespaces=no
+PrivateDevices=no
+EOF
+chmod 0644 /etc/systemd/system/safeguard-policyd.service.d/70-launch-compat.conf
+
+# Sudoers includes must be root-owned and not writable by anyone else.
+if [ -d /etc/sudoers.d ]; then
+  chown -R root:root /etc/sudoers.d
+  find /etc/sudoers.d -type f -exec chmod 0440 {} +
+fi
+
+# AppArmor profile ships in complain mode; it may only be enforced after the
+# VM test suite proves the child session still starts (see docs/TESTING.md).
+if [ -f /etc/apparmor.d/safeguard-child-session ] && command -v aa-complain >/dev/null 2>&1; then
+  aa-complain /etc/apparmor.d/safeguard-child-session >/dev/null 2>&1 || true
+fi
+
+# Initial first-boot autologin drop-in. policyd writes the "configured"
+# override on setup.finish. The file is intentionally world-readable config.
+AUTOLOGIN="/etc/lightdm/lightdm.conf.d/50-safeguard-autologin.conf"
+if [ ! -f "$AUTOLOGIN" ]; then
+  install -d -m 0755 /etc/lightdm/lightdm.conf.d
+  cat > "$AUTOLOGIN" <<'EOF'
+[Seat:*]
+autologin-user=safeguard-setup
+autologin-user-timeout=0
+EOF
+  chmod 0644 "$AUTOLOGIN"
+fi
+
+# Select the kiosk-like setup session for first-boot autologin. Separate file so
+# it composes with the system integration's LightDM drop-in.
+AUTOLOGIN_SESSION="/etc/lightdm/lightdm.conf.d/51-safeguard-autologin-session.conf"
+if [ ! -f "$AUTOLOGIN_SESSION" ]; then
+  cat > "$AUTOLOGIN_SESSION" <<'EOF'
+[Seat:*]
+autologin-session=safeguard-setup
+EOF
+  chmod 0644 "$AUTOLOGIN_SESSION"
+fi
+
+echo "[safeguard] configuring boot splash"
+if [ -d /usr/share/plymouth/themes/safeguard ]; then
+  install -d -m 0755 /etc/plymouth
+  cat > /etc/plymouth/plymouthd.conf <<'EOF'
+[Daemon]
+Theme=safeguard
+ShowDelay=0
+DeviceTimeout=8
+EOF
+  chmod 0644 /etc/plymouth/plymouthd.conf
+  if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    plymouth-set-default-theme safeguard >/dev/null 2>&1 || true
+  fi
+fi
+
+echo "[safeguard] disabling root password login"
+passwd -l root >/dev/null 2>&1 || true
+
+echo "[safeguard] refreshing caches"
+command -v fc-cache >/dev/null 2>&1 && fc-cache -f >/dev/null 2>&1 || true
+if [ -d /usr/share/icons/hicolor ]; then
+  command -v gtk-update-icon-cache >/dev/null 2>&1 && \
+    gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+fi
+
+echo "[safeguard] chroot configuration complete"

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SafeguardOS Home
+Comment=Approved apps and websites
+Exec=/usr/bin/sg-launcher
+TryExec=/usr/bin/sg-launcher
+Icon=safeguard-launcher
+Terminal=false
+NoDisplay=true
+Categories=System;
+StartupWMClass=safeguard-launcher

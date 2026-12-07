@@ -1,0 +1,5 @@
+# SafeguardOS: only parent accounts are members of safeguard-admin.
+# Child accounts are never added to this group and have no sudoers entry.
+# Install with mode 0440, owner root:root (live-build hook does this).
+%safeguard-admin ALL=(ALL:ALL) ALL
+Defaults:%safeguard-admin env_reset,timestamp_timeout=5,secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"

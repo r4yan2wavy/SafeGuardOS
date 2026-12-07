@@ -1,0 +1,23 @@
+#%PAM-1.0
+# Console/TTY login stack. Graphical logins use /etc/pam.d/lightdm; both are
+# gated because a child who knows their own password could otherwise switch to
+# a text console. The gate allows names absent from /etc/safeguard/child-users
+# (parent, root, setup, service accounts) even if the policy service is down.
+auth    requisite       pam_nologin.so
+auth    optional        pam_faildelay.so delay=2000000
+@include common-auth
+auth    required        pam_exec.so quiet /usr/lib/safeguard/sg-session-gate
+
+@include common-account
+
+session required        pam_loginuid.so
+session [success=1 default=ignore] pam_succeed_if.so service in crond quiet use_uid
+session required        pam_limits.so
+@include common-session
+session required        pam_exec.so quiet /usr/lib/safeguard/sg-session-gate
+session optional        pam_motd.so motd=/run/motd.dynamic
+session optional        pam_motd.so noupdate
+session optional        pam_mail.so standard noenv
+session optional        pam_lastlog.so
+
+@include common-password

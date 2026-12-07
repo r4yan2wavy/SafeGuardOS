@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=SafeguardOS
+Comment=Parent or child session selected by the signed-in account
+Exec=/usr/bin/safeguard-session
+TryExec=/usr/bin/safeguard-session
+Type=Application
+DesktopNames=XFCE
+Icon=safeguard

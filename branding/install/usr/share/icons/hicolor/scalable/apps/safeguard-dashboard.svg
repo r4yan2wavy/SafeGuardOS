@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Parent Dashboard">
+  <defs>
+    <linearGradient id="sgDashBg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#173B64"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#sgDashBg)"/>
+  <g fill="none" stroke="#EAF2FF" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="10" y="11" width="12" height="9" rx="2.4"/>
+    <rect x="26" y="11" width="12" height="14" rx="2.4"/>
+    <rect x="10" y="24" width="12" height="13" rx="2.4"/>
+    <rect x="26" y="29" width="12" height="8" rx="2.4"/>
+  </g>
+  <circle cx="32" cy="18" r="2" fill="#93C5FD"/>
+</svg>

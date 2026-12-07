@@ -1,0 +1,228 @@
+name: Build SafeguardOS ISO
+
+# Self-hosted runners execute repository code. This workflow is manual-only so
+# a tag or pull request cannot start code on the privileged host. The labels
+# below must be assigned to a dedicated Debian 13 runner.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safeguard-iso-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-iso:
+    name: Build SafeguardOS-0.1.iso
+    runs-on: [self-hosted, debian-13, privileged]
+    timeout-minutes: 120
+    env:
+      CI: "true"
+      DEBIAN_FRONTEND: noninteractive
+
+    steps:
+      - name: Remove stale privileged build output
+        shell: bash
+        run: |
+          set -euo pipefail
+          # A previous build can leave root-owned live-build output behind.
+          # Clear only the generated directories before checkout cleans the rest.
+          sudo -n true
+          # Clear the whole generated work tree, not just live/: a previous
+          # failed build can leave any part of it root-owned and make checkout
+          # cleanup fail. Nothing here is a source artefact.
+          sudo -n rm -rf "$GITHUB_WORKSPACE/build/work"
+          # build-iso.sh creates releases/ as root when it is absent. Remove the
+          # whole generated directory here so the next step can create it as the
+          # runner user; otherwise the unprivileged cleanup cannot remove files.
+          sudo -n rm -rf "$GITHUB_WORKSPACE/releases" || true
+
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          clean: true
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Prepare runner-owned release directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p releases
+          # build-iso.sh runs as root but only writes inside this directory; the
+          # directory itself must stay owned by the runner for later cleanup.
+          [ -w releases ]
+
+      - name: Verify Debian 13 and build prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          if [ "${ID:-}" != "debian" ] || [ "${VERSION_ID:-}" != "13" ]; then
+            echo "This workflow requires a Debian 13 runner; found ${PRETTY_NAME:-unknown}." >&2
+            exit 1
+          fi
+          if [ "$(uname -m)" != "x86_64" ]; then
+            echo "This workflow requires an amd64 runner; found $(uname -m)." >&2
+            exit 1
+          fi
+          if [ "$(id -u)" -eq 0 ]; then
+            echo "Run the self-hosted runner as a non-root user with passwordless sudo." >&2
+            exit 1
+          fi
+          sudo -n true
+
+          missing=0
+          for command in lb debootstrap xorriso mksquashfs rsync node npm cargo git make file losetup mount sudo; do
+            if ! command -v "$command" >/dev/null 2>&1; then
+              echo "Missing required command: $command" >&2
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] || {
+            echo "Install the host packages listed in docs/CI.md." >&2
+            exit 1
+          }
+
+          # build-iso.sh gives the build user a fixed PATH that includes
+          # /usr/local/bin and /usr/bin, not nvm or other home-directory tools.
+          for command in node npm; do
+            resolved="$(command -v "$command")"
+            case "$resolved" in
+              /usr/local/bin/*|/usr/bin/*) ;;
+              *)
+                echo "$command must be installed system-wide in /usr/local/bin or /usr/bin; found $resolved." >&2
+                exit 1
+                ;;
+            esac
+          done
+
+          node -e '
+            const [major, minor] = process.versions.node.split(".").map(Number);
+            if (major < 22 || (major === 22 && minor < 12)) {
+              console.error(`Node.js 22.12+ is required; found ${process.version}`);
+              process.exit(1);
+            }
+          '
+
+          # A runner can have sudo but still lack the loop/mount capabilities
+          # live-build needs (for example inside an unprivileged container).
+          sudo -n losetup -f >/dev/null 2>&1 || {
+            echo "No free loop device; live-build needs loop-device access." >&2
+            exit 1
+          }
+          mount_probe="$(mktemp -d)"
+          cleanup_mount_probe() {
+            sudo -n umount "$mount_probe" 2>/dev/null || true
+            rmdir "$mount_probe" 2>/dev/null || true
+          }
+          trap cleanup_mount_probe EXIT
+          sudo -n mount -t tmpfs -o size=1m tmpfs "$mount_probe" || {
+            echo "sudo cannot mount filesystems; live-build needs mount privileges." >&2
+            exit 1
+          }
+          sudo -n umount "$mount_probe" || {
+            echo "Could not unmount the capability probe; refusing to build." >&2
+            exit 1
+          }
+          rmdir "$mount_probe"
+          trap - EXIT
+
+          available_mib="$(df -Pm "$GITHUB_WORKSPACE" | awk 'NR==2 {print $4}')"
+          if [ -z "$available_mib" ] || [ "$available_mib" -lt 24000 ]; then
+            echo "Need at least 24 GiB free in the runner workspace; found ${available_mib:-unknown} MiB." >&2
+            exit 1
+          fi
+
+          echo "Runner: ${PRETTY_NAME}"
+          echo "Workspace free space: ${available_mib} MiB"
+          echo "Node: $(node -v)"
+          echo "Rust: $(cargo --version)"
+          echo "live-build: $(lb --version 2>/dev/null | head -1 || true)"
+
+      - name: Install JavaScript dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+
+      - name: Run source test suite before the expensive image build
+        shell: bash
+        run: |
+          set -euo pipefail
+          make test
+
+      - name: Build Rust services, Electron apps, and ISO
+        shell: bash
+        run: |
+          set -euo pipefail
+          # sudo sets SUDO_USER; build-iso.sh uses that account for rustup/npm
+          # so root does not create a second Cargo/npm cache. Pass this through
+          # sudo because the root live-build must not prompt on debconf.
+          sudo -n env DEBIAN_FRONTEND=noninteractive \
+            bash build/scripts/build-iso.sh
+
+      - name: Verify ISO and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash build/scripts/verify-iso.sh releases/SafeguardOS-0.1.iso
+          ( cd releases && sha256sum -c SafeguardOS-0.1.iso.sha256 )
+
+      - name: Write download summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          iso="releases/SafeguardOS-0.1.iso"
+          checksum="$(cut -d' ' -f1 "$iso.sha256")"
+          {
+            echo "## SafeguardOS ISO"
+            echo
+            echo "- **File:** \`$(basename "$iso")\`"
+            echo "- **Size:** $(du -h "$iso" | cut -f1)"
+            echo "- **SHA-256:** \`$checksum\`"
+            echo "- **Commit:** \`$GITHUB_SHA\`"
+            echo "- **Run:** \`$GITHUB_RUN_NUMBER\`"
+            echo
+            echo "Download the ISO and checksum from the **Artifacts** section of this run."
+            echo "This run performed static checks only; it did not boot the image."
+            echo "The image is unsigned; disable Secure Boot before booting it."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          # A re-run keeps the run number but increments run_attempt; artifact
+          # names are immutable, so both are required to avoid a collision.
+          name: SafeguardOS-0.1-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            releases/SafeguardOS-0.1.iso
+            releases/SafeguardOS-0.1.iso.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: SafeguardOS-0.1-build-log-${{ github.run_number }}-${{ github.run_attempt }}
+          path: build/work/iso-build.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Clean privileged build output
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          # The live-build tree is large and root-owned; remove it on every run.
+          sudo -n rm -rf build/work/live || true
+          # Keep the finished ISO on the runner if the run failed (for example,
+          # an artifact-storage quota error) so it can be recovered manually.
+          if [ "$JOB_STATUS" = "success" ]; then
+            rm -f releases/SafeguardOS-0.1.iso releases/SafeguardOS-0.1.iso.sha256
+          fi

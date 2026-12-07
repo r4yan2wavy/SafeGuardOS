@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="SafeguardOS greeter background">
+  <defs>
+    <linearGradient id="sgGreetBg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#040E1B"/>
+      <stop offset="0.55" stop-color="#071526"/>
+      <stop offset="1" stop-color="#0C2138"/>
+    </linearGradient>
+    <radialGradient id="sgGreetGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2563EB" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#1D4ED8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sgGreetTeal" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="sgGreetGrid" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M96 0H0v96" fill="none" stroke="#8FBDFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="sgGreetShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFDBFE"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sgGreetBg)"/>
+  <rect width="1920" height="1080" fill="url(#sgGreetGrid)"/>
+  <circle cx="1380" cy="380" r="780" fill="url(#sgGreetGlow)"/>
+  <circle cx="240" cy="1040" r="600" fill="url(#sgGreetTeal)"/>
+  <g fill="none" stroke="#93C5FD" stroke-opacity="0.09">
+    <circle cx="1400" cy="540" r="330" stroke-width="1.2"/>
+    <circle cx="1400" cy="540" r="470" stroke-width="1.1"/>
+    <circle cx="1400" cy="540" r="620" stroke-width="1"/>
+  </g>
+  <g transform="translate(1180 170) scale(1.28)" opacity="0.075">
+    <path d="M256 32 432 96v152c0 112-73 201-176 246C153 449 80 360 80 248V96L256 32Z" fill="url(#sgGreetShield)"/>
+  </g>
+  <path d="M0 930c300-70 560-18 860-40s520-28 760 6 220 18 300 12" fill="none" stroke="#93C5FD" stroke-opacity="0.08" stroke-width="2"/>
+</svg>

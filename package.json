@@ -1,0 +1,32 @@
+{
+  "name": "safeguardos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SafeguardOS — a parent-controlled Linux operating system. A safer place to explore.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "node tools/build-all.mjs",
+    "test:web": "npm run test --workspaces --if-present",
+    "typecheck:web": "npm run typecheck --workspaces --if-present",
+    "dev:browser": "npm run dev --workspace apps/browser",
+    "dev:dashboard": "npm run dev --workspace apps/parent-dashboard"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "45.6.1",
+    "esbuild": "^0.25.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^7.0.0",
+    "vitest": "^3.0.5"
+  }
+}

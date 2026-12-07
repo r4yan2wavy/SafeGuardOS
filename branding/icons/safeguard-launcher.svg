@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Safeguard Launcher">
+  <defs>
+    <linearGradient id="sgLaunchBg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E3A8A"/><stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#sgLaunchBg)"/>
+  <g fill="none" stroke="#EAF2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.5 23.5 24 11.5l13.5 12"/>
+    <path d="M14 22v14.5h8v-8h4v8h8V22"/>
+  </g>
+  <path d="M31.5 8.5 33.2 12l3.5 1.7-3.5 1.7-1.7 3.5-1.7-3.5L26.3 13.7 29.8 12l1.7-3.5Z" fill="#93C5FD"/>
+</svg>

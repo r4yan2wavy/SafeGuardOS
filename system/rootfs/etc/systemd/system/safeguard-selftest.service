@@ -1,0 +1,26 @@
+[Unit]
+Description=SafeguardOS in-VM security self-test
+Documentation=file:///usr/share/doc/safeguardos/TESTING.md
+ConditionKernelCommandLine=safeguard.selftest=1
+After=safeguard-net.service safeguard-broker.service safeguard-policyd.service getty.target
+Wants=safeguard-net.service safeguard-broker.service
+
+[Service]
+Type=oneshot
+# Type=simple policyd can be active before it has bound its sockets. Wait for
+# the internal socket so a fast boot does not turn a healthy system into a
+# spurious SKIP/FAIL result.
+ExecStartPre=/bin/sh -c 'i=0; while [ ! -S /run/safeguard/internal.sock ]; do i=$((i+1)); [ "$i" -gt 100 ] && { echo "safeguard-selftest: policy socket not ready" >&2; exit 1; }; sleep 0.2; done'
+ExecStart=/usr/lib/safeguard/selftest.sh
+TimeoutStartSec=300
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+TTYReset=yes
+TTYVHangup=no
+User=root
+Group=root
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+{
+  "name": "safeguard-parent-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SafeguardOS Parent Mode dashboard",
+  "main": "release/main.cjs",
+  "scripts": {
+    "build": "node ../../tools/build-electron-app.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "vite"
+  }
+}

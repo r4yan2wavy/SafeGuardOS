@@ -1,0 +1,10 @@
+# TEMPLATE ONLY — installed as 90-safeguard-configured.conf by sg-policyd
+# after setup.finish. Do not rename this file by hand on a live system.
+#
+# The empty value overrides 50-safeguard-autologin.conf because LightDM reads
+# drop-ins in lexical order. Until this override exists, the computer boots
+# into the one-time setup wizard, which has no sudo and no policy access beyond
+# the setup socket.
+[Seat:*]
+autologin-user=
+autologin-user-timeout=0

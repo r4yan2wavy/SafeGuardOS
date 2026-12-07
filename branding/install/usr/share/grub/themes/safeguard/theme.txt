@@ -1,0 +1,49 @@
+# SafeguardOS GRUB theme.
+# The background is a generated 1920x1080 PNG; the boot menu is intentionally
+# quiet and high-contrast. Fonts are left to GRUB's default font so the theme
+# does not depend on a font file being generated at build time.
+
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#061426"
+
++ label {
+  top = 7%
+  left = 0
+  width = 100%
+  align = "center"
+  color = "#FFFFFF"
+  text = "SafeguardOS"
+}
+
++ label {
+  top = 13%
+  left = 0
+  width = 100%
+  align = "center"
+  color = "#93C5FD"
+  text = "A safer place to explore."
+}
+
++ boot_menu {
+  left = 18%
+  width = 64%
+  top = 32%
+  height = 44%
+  item_height = 36
+  item_padding = 6
+  item_spacing = 4
+  item_color = "#C7D7EE"
+  selected_item_color = "#FFFFFF"
+  scrollbar = true
+  scrollbar_width = 4
+}
+
++ label {
+  top = 90%
+  left = 0
+  width = 100%
+  align = "center"
+  color = "#64748B"
+  text = "Use ↑ and ↓ to choose, Enter to boot."
+}

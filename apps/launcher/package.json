@@ -1,0 +1,13 @@
+{
+  "name": "@safeguard/launcher",
+  "version": "0.1.0",
+  "productName": "SafeguardOS Home",
+  "private": true,
+  "description": "SafeguardOS child home surface: approved websites and applications",
+  "scripts": {
+    "build": "node ../../tools/build-electron-app.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "vite"
+  }
+}

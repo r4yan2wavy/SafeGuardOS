@@ -1,0 +1,130 @@
+# SafeguardOS live image packages (Debian 13 trixie, amd64).
+# Deliberately absent: terminal emulators, alternate browsers, package
+# managers with a GUI, file managers that can execute arbitrary files, SSH.
+
+# Kernel, firmware, base system
+linux-image-amd64
+firmware-linux-free
+systemd-sysv
+dbus
+ca-certificates
+locales
+tzdata
+# Debian 13 renamed the polkit packaging: policykit-1 is gone, polkitd +
+# pkexec are the actual packages.
+sudo
+polkitd
+pkexec
+upower
+python3-minimal
+curl
+sqlite3
+iproute2
+procps
+e2fsprogs
+dosfstools
+libpam-systemd
+libpam-modules
+dbus-x11
+xauth
+x11-xserver-utils
+
+# X server and desktop shell. The 'xfce4' metapackage is intentionally not
+# installed: it drags in a terminal, an application finder and Thunar, all of
+# which weaken the child execution boundary. The individual components below
+# are the XFCE core.
+xorg
+xserver-xorg
+xserver-xorg-video-all
+xserver-xorg-input-all
+xfwm4
+xfdesktop4
+xfce4-panel
+xfce4-session
+xfce4-settings
+xfconf
+xfce4-notifyd
+xfce4-power-manager
+xfce4-pulseaudio-plugin
+libxfce4ui-utils
+hicolor-icon-theme
+adwaita-icon-theme
+at-spi2-core
+
+# Display manager, lock screen
+lightdm
+slick-greeter
+light-locker
+accountsservice
+
+# Networking (status + connection management; polkit limits the child)
+network-manager
+network-manager-gnome
+wpasupplicant
+wireless-regdb
+rfkill
+
+# Audio
+pipewire
+pipewire-pulse
+pipewire-audio
+wireplumber
+pulseaudio-utils
+rtkit
+
+# Privileged-enforcement dependencies
+apparmor
+apparmor-utils
+nftables
+polkitd
+
+# Fonts
+fonts-inter
+fonts-dejavu-core
+fonts-liberation
+fonts-noto-color-emoji
+
+# Approved child applications (catalog is restricted by policy)
+mousepad
+ristretto
+galculator
+xdg-utils
+brightnessctl
+
+# Boot splash and bootloader
+plymouth
+plymouth-themes
+grub-common
+grub-efi-amd64-bin
+grub-pc-bin
+isolinux
+syslinux-common
+
+# Live system (recommends are disabled, so required helpers are explicit)
+live-boot
+live-boot-initramfs-tools
+live-config
+live-config-systemd
+user-setup
+
+# Electron/Chromium runtime system libraries
+libnss3
+libnspr4
+libgbm1
+libxss1
+libx11-xcb1
+libxcb-cursor0
+libxkbcommon0
+libxkbcommon-x11-0
+libasound2t64
+libgtk-3-0t64
+libxtst6
+libatk-bridge2.0-0t64
+libatspi2.0-0t64
+libdrm2
+libcups2t64
+libegl1
+libgles2
+libsecret-1-0
+libgl1-mesa-dri
+dbus-user-session

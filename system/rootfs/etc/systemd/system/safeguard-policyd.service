@@ -1,0 +1,52 @@
+[Unit]
+Description=SafeguardOS Policy Service
+Documentation=file:///usr/share/safeguard/README.txt
+After=local-fs.target systemd-journald.socket
+Before=safeguard-net.service safeguard-broker.service display-manager.service graphical.target
+Wants=safeguard-net.service
+RequiresMountsFor=/var/lib/safeguard
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/safeguard/sg-policyd serve
+Restart=always
+RestartSec=2s
+TimeoutStopSec=10s
+User=root
+Group=root
+UMask=0077
+
+# The service is the only writer of the policy database. It also creates the
+# two Linux account types, launches approved applications as the child UID and
+# applies the per-UID nftables rules, so it needs a narrow set of capabilities.
+NoNewPrivileges=yes
+ProtectSystem=strict
+# Home directories must remain writable for useradd/chpasswd to create the
+# parent and child accounts. Everything outside ReadWritePaths stays read-only.
+ProtectHome=no
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_FOWNER CAP_SETUID CAP_SETGID CAP_SETPCAP CAP_KILL CAP_NET_ADMIN CAP_AUDIT_WRITE
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# The service manages Linux accounts, the policy database, the socket
+# directory and the post-setup LightDM drop-in. /etc is therefore writable to
+# this trusted root daemon; every other path stays read-only.
+ReadWritePaths=/var/lib/safeguard /run/safeguard /home /etc
+RuntimeDirectory=safeguard
+RuntimeDirectoryMode=0755
+StateDirectory=safeguard
+StateDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

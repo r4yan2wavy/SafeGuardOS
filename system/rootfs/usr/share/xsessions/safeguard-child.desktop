@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=SafeguardOS Child
+Comment=A safer place to explore
+Exec=/usr/bin/sg-child-session
+TryExec=/usr/bin/sg-child-session
+Type=Application
+DesktopNames=XFCE
+NoDisplay=true
+Hidden=true
+Icon=safeguard-child

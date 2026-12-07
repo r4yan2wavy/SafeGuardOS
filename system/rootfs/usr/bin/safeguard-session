@@ -1,0 +1,18 @@
+#!/bin/sh
+# SafeguardOS session selector.
+#
+# LightDM uses one global session entry. This wrapper chooses the real session
+# from the authenticated Linux account, so a parent never accidentally starts
+# the child shell (and the child AppArmor attachment remains child-only).
+# The setup account has its own autologin-session override.
+set -eu
+
+if [ "$(id -un 2>/dev/null || true)" = "safeguard-setup" ]; then
+    exec /usr/bin/safeguard-setup-session "$@"
+fi
+if id -nG 2>/dev/null | tr ' ' '\n' | grep -qx 'safeguard-admin'; then
+    export XDG_SESSION_DESKTOP=safeguard-parent
+    exec /usr/bin/startxfce4 "$@"
+fi
+
+exec /usr/bin/sg-child-session "$@"

@@ -1,0 +1,24 @@
+#!/bin/sh
+# live-build auto/config for SafeguardOS 0.1 (Debian 13 "trixie", amd64).
+# Executed by build/scripts/build-iso.sh inside build/work/live.
+set -eu
+
+lb config noauto \
+  --distribution trixie \
+  --architecture amd64 \
+  --linux-flavours amd64 \
+  --binary-images iso-hybrid \
+  --bootloaders "syslinux grub-efi" \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --apt-recommends false \
+  --firmware-chroot false \
+  --debian-installer none \
+  --memtest none \
+  --uefi-secure-boot disable \
+  --hostname safeguardos \
+  --iso-application "SafeguardOS" \
+  --iso-publisher "SafeguardOS Project" \
+  --iso-volume "SAFEGUARDOS_01" \
+  --checksums sha256 \
+  --compression xz \
+  --bootappend-live "boot=live components quiet splash loglevel=3 persistence live-config.noautologin live-config.noroot live-config.hostname=safeguardos live-config.username=safeguard-setup live-config.user-fullname=SafeguardOS live-config.user-default-groups=safeguard-setup,audio,video,netdev"

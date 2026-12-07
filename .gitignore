@@ -1,0 +1,32 @@
+# Node / Electron
+node_modules/
+dist/
+release/
+*.local
+
+# Rust
+target/
+**/*.rs.bk
+
+# Python
+__pycache__/
+*.pyc
+
+# Build artefacts (rebuildable; excluded from checkpoints)
+build/work/
+build/chroot/
+build/cache/
+releases/*.iso
+releases/*.img
+releases/*.qcow2
+releases/*.sha256
+
+# Logs & scratch
+*.log
+/tmp/
+.DS_Store
+
+# Local environment (never commit secrets)
+.env
+.env.*
+!.env.example

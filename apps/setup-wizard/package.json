@@ -1,0 +1,13 @@
+{
+  "name": "@safeguard/setup-wizard",
+  "version": "0.1.0",
+  "productName": "SafeguardOS Setup",
+  "private": true,
+  "description": "First-boot SafeguardOS setup: parent and child accounts, initial policy, schedule",
+  "scripts": {
+    "build": "node ../../tools/build-electron-app.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "vite"
+  }
+}

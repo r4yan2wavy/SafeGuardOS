@@ -1,0 +1,18 @@
+[Unit]
+Description=SafeguardOS parent password recovery session
+Documentation=file:///usr/share/safeguard/README.txt
+ConditionKernelCommandLine=safeguard.recovery=1
+After=local-fs.target
+Before=display-manager.service
+Conflicts=rescue.service rescue.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/safeguard/enter-recovery.sh
+RemainAfterExit=yes
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SafeguardOS Parent
+Comment=Family settings and activity summaries
+Exec=/usr/bin/sg-parent
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

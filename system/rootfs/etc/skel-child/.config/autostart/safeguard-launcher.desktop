@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SafeguardOS Home
+Comment=Approved apps and websites
+Exec=/usr/bin/sg-launcher
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

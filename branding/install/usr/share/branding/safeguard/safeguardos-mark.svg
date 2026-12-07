@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SafeguardOS shield mark">
+  <defs>
+    <linearGradient id="sgShield" x1="96" y1="64" x2="420" y2="452" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4F93FF"/>
+      <stop offset="0.55" stop-color="#2F73F1"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="sgGloss" x1="170" y1="80" x2="330" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 32 432 96v152c0 112-73 201-176 246C153 449 80 360 80 248V96L256 32Z" fill="url(#sgShield)"/>
+  <path d="M256 58 406 112v136c0 96-62 173-150 214C168 421 106 344 106 248V112L256 58Z" fill="url(#sgGloss)"/>
+  <path d="m170 260 62 65 110-122" fill="none" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,145 @@
+#include <tunables/global>
+
+# SafeguardOS child session profile.
+#
+# SHIPPED IN COMPLAIN MODE. This is defence in depth, not the primary
+# enforcement layer: the real boundaries are Linux UIDs, root-owned policy
+# files, nftables and the allowlisting broker. AppArmor profiles for a whole
+# desktop session are easy to get wrong and can break Child Mode if enforced
+# without VM testing. See /etc/apparmor.d/local/README.
+#
+# The profile attaches to the sg-child-session wrapper, never to
+# xfce4-session itself, so parent sessions are not confined by accident.
+
+profile safeguard-child-session /usr/bin/sg-child-session flags=(complain,attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+  #include <abstractions/audio>
+  #include <abstractions/nameservice>
+  #include <abstractions/X>
+
+  # If this profile is later enforced, keep the session functional. Execution
+  # is restricted by the deny rules below; file access follows normal Unix
+  # ownership, which AppArmor does not elevate.
+  /** ix,
+  /etc/** r,
+  /usr/** r,
+  /opt/safeguard/** r,
+  /var/** r,
+  owner @{HOME}/** rwkl,
+  /tmp/** rw,
+  /run/** rw,
+  /dev/** rw,
+
+  # Never allow the child session to read the policy database or credentials.
+  deny /var/lib/safeguard/** rwkl,
+  deny /etc/shadow r,
+  deny /etc/gshadow r,
+  deny /etc/sudoers r,
+  deny /etc/sudoers.d/** r,
+
+  # Shells and interpreters.
+  deny /bin/bash x,
+  deny /bin/dash x,
+  deny /bin/sh x,
+  deny /bin/zsh x,
+  deny /usr/bin/bash x,
+  deny /usr/bin/dash x,
+  deny /usr/bin/sh x,
+  deny /usr/bin/zsh x,
+  deny /usr/bin/fish x,
+  deny /usr/bin/python3* x,
+  deny /usr/bin/perl x,
+  deny /usr/bin/ruby* x,
+  deny /usr/bin/node x,
+  deny /usr/bin/nodejs x,
+  deny /usr/bin/php* x,
+
+  # Terminal emulators.
+  deny /usr/bin/xterm x,
+  deny /usr/bin/uxterm x,
+  deny /usr/bin/x-terminal-emulator x,
+  deny /usr/bin/xfce4-terminal x,
+  deny /usr/bin/gnome-terminal x,
+  deny /usr/bin/konsole x,
+  deny /usr/bin/lxterminal x,
+  deny /usr/bin/terminator x,
+  deny /usr/bin/alacritty x,
+  deny /usr/bin/kitty x,
+  deny /usr/bin/foot x,
+  deny /usr/bin/kgx x,
+
+  # Privilege and system administration.
+  deny /usr/bin/sudo x,
+  deny /usr/bin/su x,
+  deny /usr/bin/pkexec x,
+  deny /usr/bin/passwd x,
+  deny /usr/bin/chsh x,
+  deny /usr/bin/chfn x,
+  deny /usr/bin/systemctl x,
+  deny /usr/bin/service x,
+  deny /usr/bin/journalctl x,
+  deny /usr/bin/dmesg x,
+  deny /usr/bin/mount x,
+  deny /usr/bin/umount x,
+  deny /usr/bin/modprobe x,
+  deny /usr/sbin/modprobe x,
+  deny /usr/sbin/sysctl x,
+  deny /usr/bin/nft x,
+  deny /usr/sbin/nft x,
+  deny /usr/sbin/iptables x,
+  deny /usr/sbin/ip6tables x,
+  deny /usr/sbin/ebtables x,
+  deny /usr/sbin/ufw x,
+  deny /usr/bin/nmcli x,
+  deny /usr/bin/nmtui x,
+  deny /usr/bin/nm-connection-editor x,
+  deny /usr/lib/safeguard/** x,
+  deny /usr/bin/sg-parent x,
+  deny /usr/bin/sgctl x,
+  deny /usr/local/bin/** x,
+
+  # Package management.
+  deny /usr/bin/apt x,
+  deny /usr/bin/apt-get x,
+  deny /usr/bin/aptitude x,
+  deny /usr/bin/dpkg x,
+  deny /usr/sbin/dpkg x,
+  deny /usr/sbin/dpkg-reconfigure x,
+  deny /usr/bin/snap x,
+  deny /usr/bin/flatpak x,
+
+  # General network tools (the broker and nftables remain the real control).
+  deny /usr/bin/curl x,
+  deny /usr/bin/wget x,
+  deny /usr/bin/nc x,
+  deny /usr/bin/ncat x,
+  deny /usr/bin/netcat x,
+  deny /usr/bin/socat x,
+  deny /usr/bin/ssh x,
+  deny /usr/bin/scp x,
+  deny /usr/bin/sftp x,
+  deny /usr/bin/ftp x,
+  deny /usr/bin/telnet x,
+  deny /usr/bin/aria2c x,
+  deny /usr/bin/git x,
+  deny /usr/bin/rsync x,
+  deny /usr/bin/xdg-open x,
+
+  # Alternative browsers.
+  deny /usr/bin/firefox x,
+  deny /usr/bin/firefox-esr x,
+  deny /usr/bin/chromium x,
+  deny /usr/bin/chromium-browser x,
+  deny /usr/bin/google-chrome* x,
+  deny /opt/google/chrome/** x,
+  deny /usr/bin/epiphany x,
+  deny /usr/bin/epiphany-browser x,
+  deny /usr/bin/falkon x,
+  deny /usr/bin/qutebrowser x,
+  deny /usr/bin/midori x,
+  deny /usr/bin/vivaldi* x,
+  deny /usr/bin/brave-browser x,
+
+  # Other users' homes remain protected by normal Unix ownership.
+  deny /root/** rwkl,
+}

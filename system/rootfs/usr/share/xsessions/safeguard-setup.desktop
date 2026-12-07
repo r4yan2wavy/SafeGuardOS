@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=SafeguardOS Setup
+Comment=One-time family setup
+Exec=/usr/bin/safeguard-setup-session
+TryExec=/usr/bin/safeguard-setup-session
+Type=Application
+DesktopNames=XFCE
+NoDisplay=true

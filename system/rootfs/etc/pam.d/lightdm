@@ -1,0 +1,23 @@
+#%PAM-1.0
+# SafeguardOS LightDM stack. Do not reorder the pam_exec lines: the auth gate
+# must run after the password has been verified, so a child never learns
+# schedule information before proving the account password.
+#
+# The gate is fail-closed only for names listed in /etc/safeguard/child-users.
+# Parent, setup and service accounts are not listed, so a policy-service
+# outage can never lock the parent out of the machine. Children are denied
+# login while the policy service cannot answer.
+
+auth    requisite       pam_nologin.so
+auth    [success=1 default=ignore]  pam_succeed_if.so user ingroup nopasswdlogin
+@include common-auth
+auth    required        pam_exec.so quiet /usr/lib/safeguard/sg-session-gate
+
+@include common-account
+session required        pam_loginuid.so
+session [success=1 default=ignore] pam_succeed_if.so service in crond quiet use_uid
+session required        pam_limits.so
+@include common-session
+session required        pam_exec.so quiet /usr/lib/safeguard/sg-session-gate
+
+@include common-password

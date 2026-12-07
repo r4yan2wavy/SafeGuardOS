@@ -1,0 +1,36 @@
+[Plymouth Theme]
+Name=SafeguardOS
+Description=SafeguardOS shield boot splash — a safer place to explore.
+ModuleName=two-step
+
+[two-step]
+ImageDir=/usr/share/plymouth/themes/safeguard
+Title=SafeguardOS
+SubTitle=A safer place to explore.
+Font=DejaVu Sans 12
+TitleFont=DejaVu Sans Bold 30
+SubTitleFont=DejaVu Sans 14
+HorizontalAlignment=.5
+VerticalAlignment=.58
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.955
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x061426
+BackgroundEndColor=0x0A1F38
+ProgressBarBackgroundColor=0x173B64
+ProgressBarForegroundColor=0x3B82F6
+DialogClearsFirmwareBackground=true
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+UseFirmwareBackground=false
+
+[shutdown]
+UseEndAnimation=false
+UseFirmwareBackground=false
+
+[reboot]
+UseEndAnimation=false
+UseFirmwareBackground=false

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SafeguardOS Wallpaper
+Comment=Apply the SafeguardOS desktop background
+Exec=/usr/share/safeguard/set-wallpaper.sh /usr/share/backgrounds/safeguard/safeguard-dark.svg
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

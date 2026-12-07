@@ -1,0 +1,34 @@
+SafeguardOS AppArmor notes
+==========================
+
+`/etc/apparmor.d/safeguard-child-session` is shipped in **complain mode**.
+It logs would-be denials but does not block anything. It is NOT a claimed
+security boundary in SafeguardOS 0.1.
+
+The enforced boundaries are:
+
+* separate Linux UIDs and group membership (child accounts have no sudo);
+* root-owned policy database and sockets with SO_PEERCRED checks;
+* nftables egress rules that only permit a child UID to reach its dedicated
+  loopback broker port;
+* the broker's hostname allowlist (default deny, no TLS interception);
+* PAM session gates and the policy service's lock/schedule enforcement.
+
+Before enabling this profile:
+
+1. Boot the ISO in a VM with a test child account.
+2. Confirm the desktop, launcher, Safeguard Browser, approved Debian apps,
+   notifications, sound, screen lock and logout all work.
+3. Switch the profile to enforce and reload it:
+       sudo aa-enforce /etc/apparmor.d/safeguard-child-session
+       sudo apparmor_parser -r /etc/apparmor.d/safeguard-child-session
+4. Re-run the complete child-session smoke test and the security test matrix.
+5. Inspect denials with `journalctl -k | grep apparmor` and add only the
+   accesses that are required for normal use.
+6. Test a parent session separately: the profile attaches to
+   `/usr/bin/sg-child-session`, so parent sessions must remain unaffected.
+
+Known limitation: this is a denylist over `/** ix`, not a complete execution
+allowlist. A child who discovers an installed but unlisted binary could still
+run it. Do not describe it as bypass-proof. A full allowlist, generated from
+the approved app catalog, is future work.

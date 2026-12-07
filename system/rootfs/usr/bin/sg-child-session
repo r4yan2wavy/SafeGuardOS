@@ -1,0 +1,11 @@
+#!/bin/sh
+# SafeguardOS child session entry point.
+#
+# This deliberately tiny wrapper is the AppArmor attachment point for the
+# experimental child-session profile. The profile is shipped in complain mode
+# for 0.1 and must be validated in a VM before being enforced (see
+# /etc/apparmor.d/local/README). Parent sessions never run this wrapper.
+set -eu
+export XDG_CURRENT_DESKTOP=XFCE
+export XDG_SESSION_DESKTOP=safeguard-child
+exec /usr/bin/startxfce4 "$@"

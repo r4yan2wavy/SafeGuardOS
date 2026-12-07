@@ -1,0 +1,13 @@
+{
+  "name": "@safeguard/settings",
+  "version": "0.1.0",
+  "productName": "SafeguardOS Settings",
+  "private": true,
+  "description": "Child-safe settings for SafeguardOS: appearance, sound, display and accessibility",
+  "scripts": {
+    "build": "node ../../tools/build-electron-app.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "vite"
+  }
+}

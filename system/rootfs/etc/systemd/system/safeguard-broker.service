@@ -1,0 +1,49 @@
+[Unit]
+Description=SafeguardOS Network Broker (allowlisting forward proxy)
+Documentation=file:///usr/share/safeguard/README.txt
+After=safeguard-policyd.service safeguard-net.service network.target
+Requires=safeguard-policyd.service safeguard-net.service
+Wants=network.target
+Before=display-manager.service graphical.target
+PartOf=safeguard-policyd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/safeguard/sg-broker
+Environment=SAFEGUARD_SOCKET_DIR=/run/safeguard
+Environment=SAFEGUARD_NET_STATE=/run/safeguard/net.json
+Environment=SAFEGUARD_BROKER_HEALTH=/run/safeguard-broker/health.json
+Restart=always
+RestartSec=2s
+User=safeguard-broker
+Group=safeguard-broker
+UMask=0077
+RuntimeDirectory=safeguard-broker
+RuntimeDirectoryMode=0755
+
+# The broker is deliberately unprivileged. Every child UID has a dedicated
+# loopback port; nftables is what restricts which UID may reach that port.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+ReadOnlyPaths=/etc/safeguard
+SystemCallFilter=@system-service @network-io
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

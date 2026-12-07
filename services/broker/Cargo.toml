@@ -1,0 +1,17 @@
+[package]
+name = "safeguard-broker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SafeguardOS per-child allowlisting network broker"
+
+[[bin]]
+name = "sg-broker"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sg-common = { path = "../sg-common" }
+tokio.workspace = true

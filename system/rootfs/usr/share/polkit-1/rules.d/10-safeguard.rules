@@ -1,0 +1,41 @@
+// SafeguardOS polkit policy.
+//
+// Child accounts must never obtain administrative authorization, even if a UI
+// asks polkit politely. This rule only withholds administrative classes; it
+// deliberately does not block ordinary session actions such as shutting down
+// the computer, which a child is allowed to do.
+//
+// The parent account is a real sudo/safeguard-admin account and is not matched
+// here, so the normal "authenticate as administrator" flow still applies.
+
+polkit.addRule(function (action, subject) {
+  if (!subject.isInGroup("safeguard-child") && !subject.isInGroup("safeguard-setup")) {
+    return null;
+  }
+
+  var deniedPrefixes = [
+    "org.freedesktop.policykit.exec",
+    "org.freedesktop.systemd1.",
+    "org.freedesktop.NetworkManager.",
+    "org.freedesktop.ModemManager1.",
+    "org.freedesktop.UDisks2.",
+    "org.freedesktop.accounts.",
+    "org.freedesktop.locale1.",
+    "org.freedesktop.timedate1.",
+    "org.freedesktop.hostname1.",
+    "org.freedesktop.resolve1.",
+    "org.freedesktop.packagekit.",
+    "org.freedesktop.fwupd.",
+    "org.freedesktop.bolt.",
+    "org.freedesktop.login1.set-",
+    "org.freedesktop.login1.inhibit-block-shutdown",
+    "org.xfce.thunar."
+  ];
+
+  for (var i = 0; i < deniedPrefixes.length; i++) {
+    if (action.id.indexOf(deniedPrefixes[i]) === 0) {
+      return polkit.Result.NO;
+    }
+  }
+  return null;
+});

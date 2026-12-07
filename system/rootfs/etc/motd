@@ -1,0 +1,19 @@
+SafeguardOS 0.1 — A safer place to explore.
+
+This computer runs SafeguardOS, a parent-controlled Linux system.
+Child accounts are restricted by Linux permissions, the Safeguard policy
+service, an allowlisting network broker and nftables. You are seeing this
+message because you have an administrator or console session.
+
+Parent Mode lives in the graphical login screen. Parent controls and activity
+summaries are stored locally in /var/lib/safeguard and are never uploaded.
+Activity reporting records hostnames, app launches and allow/block decisions;
+it does not record keystrokes, passwords, microphone, camera or screen content.
+
+Keep the one-time recovery code printed during setup in a safe place. Boot
+media recovery requires that code; it is not a child-accessible bypass.
+
+Limitations are documented in /usr/share/safeguard/README.txt.
+SafeguardOS 0.1 is a preview:
+physical access, firmware changes and external boot media are outside its
+control, and hostname filtering cannot inspect encrypted page content.

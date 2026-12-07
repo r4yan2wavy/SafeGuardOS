@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Safeguard Setup">
+  <defs>
+    <linearGradient id="sgSetupBg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3730A3"/><stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#sgSetupBg)"/>
+  <path d="M24 10.5 33 14v9.2c0 5.9-3.8 10.5-9 12.8-5.2-2.3-9-6.9-9-12.8V14l9-3.5Z" fill="none" stroke="#EAF2FF" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="m20.3 23.6 2.6 2.7 4.8-5.3" fill="none" stroke="#EAF2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35.2 8.2 36.4 11l2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2 1.2-2.8Z" fill="#93C5FD"/>
+</svg>

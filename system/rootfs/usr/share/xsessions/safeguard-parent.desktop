@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=SafeguardOS Parent
+Comment=Parent Mode and family settings
+Exec=/usr/bin/startxfce4
+TryExec=/usr/bin/startxfce4
+Type=Application
+DesktopNames=XFCE
+NoDisplay=true
+Hidden=true
+Icon=safeguard-parent

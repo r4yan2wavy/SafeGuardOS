@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Safeguard Browser
+GenericName=Web Browser
+Comment=Browse websites approved by a parent
+Exec=/usr/bin/sg-browser %u
+TryExec=/usr/bin/sg-browser
+Icon=safeguard-browser
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;
+StartupWMClass=safeguard-browser

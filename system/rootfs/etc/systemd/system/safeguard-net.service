@@ -1,0 +1,33 @@
+[Unit]
+Description=SafeguardOS firewall (per-UID egress lock)
+Documentation=file:///usr/share/safeguard/README.txt
+After=safeguard-policyd.service
+Requires=safeguard-policyd.service
+Before=safeguard-broker.service display-manager.service graphical.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# policyd writes the ruleset before it starts serving sockets. Wait briefly so
+# this unit can never start with an empty firewall.
+ExecStartPre=/bin/sh -c 'i=0; while [ ! -s /run/safeguard/safeguard.nft ]; do i=$((i+1)); [ "$i" -gt 100 ] && { echo "safeguard: nft ruleset missing" >&2; exit 1; }; sleep 0.1; done'
+ExecStart=/usr/sbin/nft -f /run/safeguard/safeguard.nft
+ExecStartPost=/bin/sh -c 'printf "applied\n" > /run/safeguard/firewall-ok && chmod 0644 /run/safeguard/firewall-ok'
+ExecReload=/bin/sh -c 'rm -f /run/safeguard/firewall-ok; /usr/sbin/nft -f /run/safeguard/safeguard.nft && printf "applied\n" > /run/safeguard/firewall-ok && chmod 0644 /run/safeguard/firewall-ok'
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_NETLINK
+CapabilityBoundingSet=CAP_NET_ADMIN
+ReadWritePaths=/run/safeguard
+
+[Install]
+WantedBy=multi-user.target

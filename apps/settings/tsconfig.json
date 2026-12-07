@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["../../shared/src/*"]
+    },
+    "types": ["node"],
+    "noImplicitOverride": false
+  },
+  "include": ["src", "vite.config.ts"]
+}

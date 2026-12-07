@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "browser",
+      "name": "Safeguard Browser",
+      "description": "The managed browser for parent-approved websites.",
+      "category": "Internet",
+      "icon": "safeguard-browser",
+      "exec": "/usr/bin/sg-browser"
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "description": "Change your wallpaper, sound, brightness and accessibility options.",
+      "category": "Utilities",
+      "icon": "safeguard-settings",
+      "exec": "/usr/bin/sg-settings"
+    },
+    {
+      "id": "text-editor",
+      "name": "Text Editor",
+      "description": "Write notes and school work.",
+      "category": "Creativity",
+      "icon": "org.xfce.mousepad",
+      "exec": "/usr/bin/mousepad"
+    },
+    {
+      "id": "image-viewer",
+      "name": "Image Viewer",
+      "description": "Look at pictures and drawings.",
+      "category": "Creativity",
+      "icon": "org.xfce.ristretto",
+      "exec": "/usr/bin/ristretto"
+    },
+    {
+      "id": "calculator",
+      "name": "Calculator",
+      "description": "A simple calculator for homework.",
+      "category": "Utilities",
+      "icon": "galculator",
+      "exec": "/usr/bin/galculator"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SafeguardOS Setup
+Comment=One-time family setup
+Exec=/usr/share/safeguard/launch-setup-if-needed.sh
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

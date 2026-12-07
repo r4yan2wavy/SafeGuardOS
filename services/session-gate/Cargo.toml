@@ -1,0 +1,13 @@
+[package]
+name = "sg-session-gate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PAM-time session gate for SafeguardOS child accounts"
+
+[[bin]]
+name = "sg-session-gate"
+path = "src/main.rs"
+
+[dependencies]
+serde_json.workspace = true

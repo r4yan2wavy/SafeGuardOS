@@ -1,0 +1,9 @@
+# SafeguardOS child account list — managed by sg-policyd.
+#
+# One Linux username per line. Only names in this file are subject to
+# schedule, lock and daily-limit authentication gates. Do not add parent,
+# setup or service accounts here: the gate fails closed for every name listed,
+# including when sg-policyd is unavailable.
+#
+# This file is rewritten atomically by sg-policyd when a child account is
+# created or removed. It must remain root-owned and mode 0644.

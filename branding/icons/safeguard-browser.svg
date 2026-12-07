@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Safeguard Browser">
+  <defs>
+    <linearGradient id="sgBrowserBg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#173B64"/><stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#sgBrowserBg)"/>
+  <g fill="none" stroke="#EAF2FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="23" cy="22" r="10.5"/>
+    <path d="M12.5 22h21M23 11.5c3.4 3.2 3.4 17.8 0 21M23 11.5c-3.4 3.2-3.4 17.8 0 21"/>
+  </g>
+  <path d="M35.5 29.5 41 32v4.2c0 2.6-2 4.4-5.5 5.3-3.5-.9-5.5-2.7-5.5-5.3V32l5.5-2.5Z" fill="#93C5FD"/>
+  <path d="m32.8 35.2 1.7 1.8 3-3.3" fill="none" stroke="#0A1F38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

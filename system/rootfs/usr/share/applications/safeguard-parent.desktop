@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SafeguardOS Parent
+Comment=Family settings and activity summaries
+Exec=/usr/bin/sg-parent
+TryExec=/usr/bin/sg-parent
+Icon=safeguard-parent
+Terminal=false
+NoDisplay=true
+Categories=System;Settings;
+StartupWMClass=safeguard-parent

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="SafeguardOS light wallpaper">
+  <defs>
+    <linearGradient id="sgLightBg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F3F7FD"/>
+      <stop offset="0.55" stop-color="#E9F1FD"/>
+      <stop offset="1" stop-color="#DCE9FB"/>
+    </linearGradient>
+    <radialGradient id="sgLightGlowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#93C5FD" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#93C5FD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sgLightGlowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#99F6E4" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#99F6E4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="sgLightGrid" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M120 0H0v120" fill="none" stroke="#1E3A8A" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="sgLightShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#0A1F38"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sgLightBg)"/>
+  <rect width="1920" height="1080" fill="url(#sgLightGrid)"/>
+  <circle cx="1490" cy="210" r="640" fill="url(#sgLightGlowA)"/>
+  <circle cx="280" cy="1010" r="520" fill="url(#sgLightGlowB)"/>
+  <g fill="none" stroke="#1D4ED8" stroke-opacity="0.10">
+    <circle cx="1490" cy="560" r="300" stroke-width="1.2"/>
+    <circle cx="1490" cy="560" r="430" stroke-width="1.1"/>
+    <circle cx="1490" cy="560" r="560" stroke-width="1"/>
+  </g>
+  <g opacity="0.05">
+    <g transform="translate(1300 220) scale(1.1)">
+      <path d="M256 32 432 96v152c0 112-73 201-176 246C153 449 80 360 80 248V96L256 32Z" fill="url(#sgLightShield)"/>
+    </g>
+  </g>
+  <path d="M0 880c280-46 520 0 800-14s520-58 780-20 240 6 340 0" fill="none" stroke="#1D4ED8" stroke-opacity="0.08" stroke-width="2"/>
+</svg>
